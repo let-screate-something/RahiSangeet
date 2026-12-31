@@ -2,7 +2,7 @@
   "expo": {
     "name": "RahiSangeet",
     "slug": "rahi-sangeet",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/images/rahi-sangeet-logo.png",
     "scheme": "rahisangeet",
@@ -29,7 +29,8 @@
         "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS"
       ],
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "versionCode": 2
     },
     "web": {
       "bundler": "metro",
