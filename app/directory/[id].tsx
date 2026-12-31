@@ -3,6 +3,7 @@ import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScreenBackground } from '@/components/ScreenBackground';
 import { AssignDirectoriesModal } from '@/components/AssignDirectoriesModal';
 import { MiniPlayer } from '@/components/MiniPlayer';
 import { SongRow } from '@/components/SongRow';
@@ -43,6 +44,7 @@ export default function DirectoryScreen() {
   ]);
 
   return <SafeAreaView edges={['top', 'left', 'right']} style={styles.safe}>
+    <ScreenBackground />
     <FlatList data={songs} keyExtractor={(song) => song.id} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}
       ListHeaderComponent={<>
         <Pressable style={styles.back} onPress={() => router.back()}><Ionicons name="arrow-back" size={21} color={Theme.text} /><Text style={styles.backText}>Directories</Text></Pressable>
@@ -63,7 +65,7 @@ export default function DirectoryScreen() {
   </SafeAreaView>;
 }
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: Theme.bg }, content: { padding: 18, paddingTop: 12 }, back: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 17 }, backText: { color: Theme.textSecondary, fontSize: 13, fontWeight: '600' },
+  safe: { flex: 1, backgroundColor: "transparent" }, content: { padding: 18, paddingTop: 12 }, back: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 17 }, backText: { color: Theme.textSecondary, fontSize: 13, fontWeight: '600' },
   hero: { backgroundColor: Theme.surface, borderWidth: 1, borderRadius: 22, alignItems: 'center', padding: 22, marginBottom: 25 }, heroIcon: { width: 58, height: 58, borderRadius: 19, justifyContent: 'center', alignItems: 'center', marginBottom: 11 }, title: { color: Theme.text, fontSize: 25, fontWeight: '800' }, subtitle: { color: Theme.textSecondary, fontSize: 13, marginTop: 5 }, add: { marginTop: 17, minHeight: 42, flexDirection: 'row', gap: 5, alignItems: 'center', justifyContent: 'center', backgroundColor: Theme.accent, borderRadius: 13, paddingHorizontal: 16 }, addText: { color: '#fff', fontSize: 13, fontWeight: '700' },
   section: { color: Theme.textSecondary, fontSize: 11, fontWeight: '700', letterSpacing: 1.2, marginBottom: 12 }, empty: { borderRadius: 16, backgroundColor: Theme.surface, alignItems: 'center', padding: 21, gap: 8 }, emptyText: { textAlign: 'center', color: Theme.textMuted, fontSize: 13, lineHeight: 19 },
 });

@@ -3,6 +3,7 @@ import { router, useFocusEffect } from 'expo-router';
 import React, { useCallback, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScreenBackground } from '@/components/ScreenBackground';
 import { AssignDirectoriesModal } from '@/components/AssignDirectoriesModal';
 import { DirectoryModal } from '@/components/DirectoryModal';
 import { MiniPlayer } from '@/components/MiniPlayer';
@@ -47,6 +48,7 @@ export default function LibraryScreen() {
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={styles.safe}>
+    <ScreenBackground />
       <FlatList
         data={songs}
         keyExtractor={(song) => song.id}
@@ -85,7 +87,7 @@ export default function LibraryScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: Theme.bg }, content: { paddingHorizontal: 18, paddingTop: 12, paddingBottom: 8 },
+  safe: { flex: 1, backgroundColor: "transparent" }, content: { paddingHorizontal: 18, paddingTop: 12, paddingBottom: 8 },
   topline: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 28 },
   brand: { color: Theme.accent, fontWeight: '800', letterSpacing: 2.2, fontSize: 10 }, heading: { color: Theme.text, fontSize: 29, fontWeight: '800', marginTop: 4 },
   addButton: { flexDirection: 'row', gap: 5, alignItems: 'center', backgroundColor: Theme.accent, paddingVertical: 10, paddingHorizontal: 12, borderRadius: 14, minWidth: 106, justifyContent: 'center' }, addText: { color: '#fff', fontWeight: '700', fontSize: 13 },

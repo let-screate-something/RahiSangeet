@@ -4,7 +4,7 @@
     "slug": "rahi-sangeet",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/rahi-sangeet-logo.png",
     "scheme": "rahisangeet",
     "userInterfaceStyle": "dark",
     "ios": {
@@ -19,10 +19,8 @@
     "android": {
       "package": "com.rahisangeet.app",
       "adaptiveIcon": {
-        "backgroundColor": "#0A0B0F",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#908D87",
+        "foregroundImage": "./assets/images/rahi-sangeet-adaptive.png"
       },
       "permissions": [
         "android.permission.FOREGROUND_SERVICE",
@@ -36,7 +34,7 @@
     "web": {
       "bundler": "metro",
       "output": "server",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/rahi-sangeet-logo.png"
     },
     "plugins": [
       "expo-router",
@@ -51,7 +49,7 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/splash-icon.png",
+          "image": "./assets/images/rahi-sangeet-logo.png",
           "resizeMode": "contain",
           "backgroundColor": "#0A0B0F"
         }
@@ -59,7 +57,9 @@
       [
         "expo-asset",
         {
-          "assets": ["./assets/starter-songs"]
+          "assets": [
+            "./assets/starter-songs"
+          ]
         }
       ]
     ],
