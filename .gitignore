@@ -42,3 +42,25 @@ yarn-error.*
 # @generated expo skills start
 .agents/skills/expo-sqlite
 # @generated expo skills end
+# Local tool and IDE state
+.vscode/
+.idea/
+.eas/
+.gradle/
+
+# Local build outputs and install packages
+coverage/
+.turbo/
+*.apk
+*.aab
+
+# Local environment files (keep examples)
+.env*
+!.env.example
+!.env.*.example
+
+# Logs and caches
+*.log
+.eslintcache
+__pycache__/
+*.py[cod]
