@@ -5,9 +5,12 @@ Offline-first personal music player built with Expo Router. The app imports audi
 ## Phase 1
 
 - Activity directories: Gym, Running, Study, Relaxed, and Sleep
+- 49 bundled offline tracks preassigned as 10 songs per default directory (Tere Sang Yaara appears in both Relaxed and Sleep)
 - Import, categorize, play, and remove local audio files
 - Background playback and lock-screen controls through `expo-audio`
 - Playback queue, seek, shuffle, and repeat controls
+
+On first launch, bundled tracks are copied to app document storage and seeded into SQLite once. The starter audio pack is about 200 MB; installed app size will increase accordingly.
 
 ## Run on a phone
 

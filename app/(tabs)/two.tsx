@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import React, { useCallback, useState } from 'react';
-import { FlatList, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { DirectoryModal } from '@/components/DirectoryModal';
 import { MiniPlayer } from '@/components/MiniPlayer';
 import { Theme } from '@/constants/theme';
@@ -12,7 +13,7 @@ export default function DirectoriesScreen() {
   const bootstrap = useLibraryStore((s) => s.bootstrap);
   const [creating, setCreating] = useState(false);
   useFocusEffect(useCallback(() => { void bootstrap(); }, [bootstrap]));
-  return <SafeAreaView style={styles.safe}>
+  return <SafeAreaView edges={['top', 'left', 'right']} style={styles.safe}>
     <FlatList data={directories} keyExtractor={(item) => item.id} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}
       ListHeaderComponent={<View style={styles.header}><Text style={styles.eyebrow}>YOUR COLLECTION</Text><View style={styles.titleRow}><Text style={styles.title}>Directories</Text><Pressable onPress={() => setCreating(true)} style={styles.add}><Ionicons name="add" size={21} color="#fff" /></Pressable></View><Text style={styles.subtitle}>Keep the right sounds close to every moment.</Text></View>}
       renderItem={({ item }) => <Pressable onPress={() => router.push({ pathname: '/directory/[id]', params: { id: item.id } })} style={({ pressed }) => [styles.card, pressed && { opacity: 0.8 }]}>

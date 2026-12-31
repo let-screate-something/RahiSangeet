@@ -1,13 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
+import { Theme } from '@/constants/theme';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
   return <Tabs screenOptions={{
     headerShown: false,
-    tabBarActiveTintColor: Colors[colorScheme].tint,
+    tabBarActiveTintColor: Theme.accent,
     tabBarInactiveTintColor: '#686E87',
     tabBarStyle: { backgroundColor: '#101118', borderTopColor: '#232636', height: 61, paddingTop: 7, paddingBottom: 5 },
     tabBarLabelStyle: { fontSize: 10, fontWeight: '600' },

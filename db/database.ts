@@ -1,5 +1,6 @@
 import * as SQLite from 'expo-sqlite';
 import { DEFAULT_DIRECTORIES } from '@/constants/theme';
+import { copyStarterTracksToDevice } from '@/services/starterLibrary';
 import type { Directory, Song } from '@/types/music';
 
 const DB_NAME = 'rahi_sangeet.db';
@@ -43,6 +44,11 @@ async function getDb(): Promise<SQLite.SQLiteDatabase> {
           FOREIGN KEY (directory_id) REFERENCES directories(id) ON DELETE CASCADE,
           FOREIGN KEY (song_id) REFERENCES songs(id) ON DELETE CASCADE
         );
+
+        CREATE TABLE IF NOT EXISTS app_migrations (
+          id TEXT PRIMARY KEY NOT NULL,
+          completed_at INTEGER NOT NULL
+        );
       `);
 
       // Seed default directories on first launch
@@ -64,6 +70,52 @@ async function getDb(): Promise<SQLite.SQLiteDatabase> {
             now + i
           );
         }
+      }
+
+      const starterMigration = await db.getFirstAsync<{ id: string }>(
+        'SELECT id FROM app_migrations WHERE id = ?;',
+        'starter-library-v1'
+      );
+      if (!starterMigration) {
+        const starterTracks = await copyStarterTracksToDevice();
+        await db.withTransactionAsync(async () => {
+          for (const track of starterTracks) {
+            await db.runAsync(
+              `INSERT OR IGNORE INTO songs
+                (id, title, artist, file_uri, file_name, file_size, duration, mime_type, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);`,
+              track.id,
+              track.title,
+              track.artist,
+              track.fileUri,
+              track.fileName,
+              track.fileSize,
+              track.duration,
+              track.mimeType,
+              Date.now()
+            );
+
+            for (const directoryId of track.directoryIds) {
+              const directory = await db.getFirstAsync<{ id: string }>(
+                'SELECT id FROM directories WHERE id = ?;',
+                directoryId
+              );
+              if (!directory) continue;
+              await db.runAsync(
+                `INSERT OR IGNORE INTO directory_songs (directory_id, song_id, added_at)
+                 VALUES (?, ?, ?);`,
+                directoryId,
+                track.id,
+                Date.now()
+              );
+            }
+          }
+          await db.runAsync(
+            'INSERT INTO app_migrations (id, completed_at) VALUES (?, ?);',
+            'starter-library-v1',
+            Date.now()
+          );
+        });
       }
 
       return db;

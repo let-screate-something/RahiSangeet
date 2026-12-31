@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import React, { useCallback, useState } from 'react';
-import { ActivityIndicator, Alert, FlatList, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { AssignDirectoriesModal } from '@/components/AssignDirectoriesModal';
 import { DirectoryModal } from '@/components/DirectoryModal';
 import { MiniPlayer } from '@/components/MiniPlayer';
@@ -13,7 +14,7 @@ import { usePlayerStore } from '@/store/usePlayerStore';
 import type { Song } from '@/types/music';
 
 export default function LibraryScreen() {
-  const { directories, songs, bootstrap, addSongs, deleteSong } = useLibraryStore();
+  const { directories, songs, isReady, isLoading, bootstrap, addSongs, deleteSong } = useLibraryStore();
   const currentSong = usePlayerStore((s) => s.currentSong);
   const isPlaying = usePlayerStore((s) => s.isPlaying);
   const playSong = usePlayerStore((s) => s.playSong);
@@ -45,7 +46,7 @@ export default function LibraryScreen() {
   ]);
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView edges={['top', 'left', 'right']} style={styles.safe}>
       <FlatList
         data={songs}
         keyExtractor={(song) => song.id}
@@ -69,7 +70,8 @@ export default function LibraryScreen() {
             </Pressable>
           </View>
           <View style={styles.sectionHeader}><Text style={styles.subheading}>ALL SONGS</Text><Text style={styles.total}>{songs.length}</Text></View>
-          {!songs.length && <View style={styles.empty}><View style={styles.emptyIcon}><Ionicons name="musical-notes" size={27} color={Theme.accent} /></View><Text style={styles.emptyTitle}>Your library starts here</Text><Text style={styles.emptyBody}>Add audio files stored on this device. They’ll be copied into the app for offline playback.</Text><Pressable style={styles.emptyButton} onPress={() => void addLocalSongs()}><Text style={styles.emptyButtonText}>Choose audio files</Text></Pressable></View>}
+          {(!isReady || isLoading) ? <View style={styles.loading}><ActivityIndicator color={Theme.accent} /><Text style={styles.loadingText}>Preparing your offline library…</Text></View> : null}
+          {isReady && !isLoading && !songs.length && <View style={styles.empty}><View style={styles.emptyIcon}><Ionicons name="musical-notes" size={27} color={Theme.accent} /></View><Text style={styles.emptyTitle}>Your library starts here</Text><Text style={styles.emptyBody}>Add audio files stored on this device. They’ll be copied into the app for offline playback.</Text><Pressable style={styles.emptyButton} onPress={() => void addLocalSongs()}><Text style={styles.emptyButtonText}>Choose audio files</Text></Pressable></View>}
         </>}
         renderItem={({ item }) => <SongRow song={item} isActive={item.id === currentSong?.id} isPlaying={item.id === currentSong?.id && isPlaying} onPress={() => void playSong(item, songs, 'All Songs')} onMorePress={() => showSongActions(item)} />}
         ListFooterComponent={<View style={{ height: 12 }} />}
@@ -93,4 +95,5 @@ const styles = StyleSheet.create({
   createCard: { borderStyle: 'dashed', alignItems: 'flex-start', justifyContent: 'center' }, createIcon: { width: 36, height: 36, borderRadius: 11, backgroundColor: Theme.accentSoft, alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
   sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }, total: { color: Theme.textMuted, fontSize: 12, marginBottom: 12 },
   empty: { alignItems: 'center', backgroundColor: Theme.surface, borderWidth: 1, borderColor: Theme.border, borderRadius: 20, padding: 22, marginTop: 3 }, emptyIcon: { width: 56, height: 56, borderRadius: 18, backgroundColor: Theme.accentSoft, alignItems: 'center', justifyContent: 'center', marginBottom: 12 }, emptyTitle: { color: Theme.text, fontSize: 17, fontWeight: '700' }, emptyBody: { color: Theme.textSecondary, fontSize: 13, lineHeight: 19, textAlign: 'center', marginTop: 7, marginBottom: 17 }, emptyButton: { backgroundColor: Theme.surfaceElevated, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 11 }, emptyButtonText: { color: Theme.text, fontSize: 13, fontWeight: '700' },
+  loading: { alignItems: 'center', justifyContent: 'center', gap: 10, paddingVertical: 28, backgroundColor: Theme.surface, borderRadius: 16, borderWidth: 1, borderColor: Theme.border }, loadingText: { color: Theme.textSecondary, fontSize: 13 },
 });

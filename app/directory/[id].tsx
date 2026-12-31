@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, FlatList, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { AssignDirectoriesModal } from '@/components/AssignDirectoriesModal';
 import { MiniPlayer } from '@/components/MiniPlayer';
 import { SongRow } from '@/components/SongRow';
@@ -41,7 +42,7 @@ export default function DirectoryScreen() {
     { text: 'Remove', style: 'destructive', onPress: () => { if (!id) return; void removeSongFromDirectory(id, song.id).then(() => setSongs((prior) => prior.filter((item) => item.id !== song.id))); } },
   ]);
 
-  return <SafeAreaView style={styles.safe}>
+  return <SafeAreaView edges={['top', 'left', 'right']} style={styles.safe}>
     <FlatList data={songs} keyExtractor={(song) => song.id} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}
       ListHeaderComponent={<>
         <Pressable style={styles.back} onPress={() => router.back()}><Ionicons name="arrow-back" size={21} color={Theme.text} /><Text style={styles.backText}>Directories</Text></Pressable>
