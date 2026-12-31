@@ -1,61 +1,33 @@
-name: Build Android APK
+name: Publish signed Android APK
 
 on:
-  workflow_dispatch:
   push:
     tags:
-      - 'v*'
+      - 'v1.0.1-android.1'
 
 permissions:
   contents: write
 
 jobs:
-  build-android:
+  publish-android:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: 'npm'
-
-      - name: Setup Java 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: 17
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Prebuild Android native project
-        run: npx expo prebuild --platform android --no-install
-
-      - name: Grant execute permission for gradlew
-        run: chmod +x android/gradlew
-
-      - name: Build Android Release APK
-        working-directory: android
-        run: ./gradlew assembleRelease --no-daemon
-
-      - name: Prepare APK artifact
+      - name: Download Expo-signed APK
+        env:
+          APK_URL: https://expo.dev/artifacts/eas/HQ_c-Vo9atLgygArRwhrXMU1MYj91a5u3Nq79XTTVqk.apk
+          EXPECTED_SHA256: 7C8FD51F1D22E1E2CE2996A7654D3EA510D49B79A1A2604623CD3B391DC1029A
         run: |
           mkdir -p dist
-          cp android/app/build/outputs/apk/release/app-release.apk dist/RahiSangeet.apk
+          curl --fail --location --retry 4 --retry-all-errors "$APK_URL" --output dist/RahiSangeet-v1.0.1.apk
+          echo "$EXPECTED_SHA256  dist/RahiSangeet-v1.0.1.apk" | sha256sum --check
 
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: RahiSangeet-APK
-          path: dist/RahiSangeet.apk
-
-      - name: Publish APK to GitHub Release (on version tag)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Publish APK to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/RahiSangeet.apk
+          name: RahiSangeet Android Preview 1.0.1
+          body: |
+            Signed Android update APK for RahiSangeet 1.0.1 (version code 2).
+
+            This build uses the same signing certificate as the previous Expo release, so it can update that installation.
+          files: dist/RahiSangeet-v1.0.1.apk
           generate_release_notes: true
